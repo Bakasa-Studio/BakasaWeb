@@ -15,7 +15,7 @@ brightmountainmedia.com, 2686958, RESELLER
 connekt.ai, 5585919044, RESELLER
 conversantmedia.com, 41024, RESELLER, 03113cd04947736d
 copper6.com, 766114, RESELLER
-dauup.com, 34222, RESELLER
+dauup.com, 34222, RESELLER, 4daba13e2b0dfd9
 e-planning.net, 6a7f877127485fdb, RESELLER, c1ba615865ed87b2
 e-planning.net, 79ded3cfca3d3b78, RESELLER, c1ba615865ed87b2
 facebook.com, 9180510201959940, RESELLER, c3e20eee3f780d68
@@ -147,6 +147,7 @@ triplelift.com, 14798, RESELLER, 6c33edb13117fd86
 triplelift.com, 6998, RESELLER, 6c33edb13117fd86
 triplelift.com, 8614, RESELLER, 6c33edb13117fd86
 undertone.com, 4108, RESELLER
+undertone.com, 4325, RESELLER
 unity.com, 164836543, DIRECT, 96cabb5fbdde37a7
 verve.com, 1008379, RESELLER, 0c8f5958fc2d6270
 vidazoo.com, 6a3384a48eca8f6ddad62520, RESELLER, b6ada874b4d7d0b2
