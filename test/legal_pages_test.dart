@@ -60,7 +60,6 @@ const String kContactEmail = 'bakasagame@gmail.com';
 
 /// What must be true before each marker (`data-decision`) may be removed.
 const Map<String, String> kOpenItems = <String, String>{
-  'D1': 'the publisher’s full legal name is confirmed',
   'D4': 'effective date: the day the pages are published',
   'D7': 'automatic removal of old backups and deletion records is active',
   'D9': 'player reports can be read in Production and are reviewed regularly',
@@ -318,7 +317,6 @@ void main() {
           expect(_isPreview(html), isFalse,
               reason: 'open decisions: ${_decisionIds(html).toSet()}');
           for (final String placeholder in <String>[
-            'full legal name', 'الاسم القانوني الكامل',
             '<dd>effective date', '<dd>تاريخ السريان',
           ]) {
             expect(html, isNot(contains(placeholder)), reason: 'not filled in');
@@ -359,13 +357,13 @@ void main() {
       expect(_text(privacyAr), isNot(contains('لا تطلب بكاسة إذنًا بتتبّعك')));
     });
 
-    test('no unproven claims about registration or transfer safeguards', () {
+    test('the publisher is a registered company; no unproven transfer safeguards', () {
       for (final String html in <String>[privacyEn, termsEn]) {
-        expect(_text(html), isNot(contains('registered in Egypt')));
+        expect(_text(html), contains('company registered in Egypt'));
         expect(_text(html), isNot(contains('appropriate safeguards')));
       }
       for (final String html in <String>[privacyAr, termsAr]) {
-        expect(_text(html), isNot(contains('شركة مسجّلة')));
+        expect(_text(html), contains('شركة مسجّلة في مصر'));
         expect(_text(html), isNot(contains('ضمانات مناسبة')));
       }
     });
