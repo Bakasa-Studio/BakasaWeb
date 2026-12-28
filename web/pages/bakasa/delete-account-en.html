@@ -108,7 +108,7 @@
 </ul>
 
 <h2 id="what-we-keep">What we keep, and for how long</h2>
-<p>A few records are kept for a limited time to protect players and prevent abuse. After deletion they are linked to a random pseudonym rather than to your account details, and they are deleted automatically when their period ends.</p>
+<p>A few records are kept for a limited time to protect players and prevent abuse. After deletion they are linked to a random pseudonym rather than to your account details, and they are deleted automatically when their period ends, except where the table says that there is no automatic deletion date.</p>
 <div class="table-wrap">
 <table data-table="kept">
   <thead><tr><th scope="col">Record</th><th scope="col">Why we keep it</th><th scope="col">How long</th></tr></thead>
@@ -118,9 +118,9 @@
     <tr><td>Past matchmaking restrictions and the moderation log</td><td>Preventing abuse</td><td>365 days after deletion</td></tr>
     <tr><td>1v1 session list entries</td><td>So that players can report problems after a game</td><td>30 days after the session</td></tr>
     <tr><td>Deletion record (an internal number, the account type and dates; never your email or Google or Apple identifier)</td><td>To finish and prove the deletion, and so that a deleted account does not come back from a backup</td><td>35 days after deletion</td></tr>
-    <tr><td>Encrypted copy of the deletion record outside our main server (internal numbers and times only)</td><td>So that a deleted account stays deleted if we ever restore a backup</td><td><span class="pending" data-decision="D7">About 39 days after it is stored</span></td></tr>
+    <tr><td>Encrypted copy of the deletion record outside our main server (internal numbers and times only)</td><td>So that a deleted account stays deleted if we ever restore a backup</td><td>No automatic deletion date at present</td></tr>
     <tr><td>Server logs (they are not edited when you delete your account)</td><td>Security and troubleshooting</td><td>Up to 14 days</td></tr>
-    <tr><td>Server backups (they are not edited when you delete your account; your data leaves them when they are replaced)</td><td>Recovery after a failure</td><td><span class="pending" data-decision="D7">About 35 days after each backup is stored. Our storage provider usually removes it within a day after that, but does not guarantee a maximum delay</span></td></tr>
+    <tr><td>Server backups (they are not edited when you delete your account)</td><td>Recovery after a failure</td><td>No automatic deletion date at present. Backups are encrypted and are used only to recover after a failure, when we apply the recorded deletions again</td></tr>
   </tbody>
 </table>
 </div>

@@ -61,7 +61,6 @@ const String kContactEmail = 'bakasagame@gmail.com';
 /// What must be true before each marker (`data-decision`) may be removed.
 const Map<String, String> kOpenItems = <String, String>{
   'D4': 'effective date: the day the pages are published',
-  'D7': 'automatic removal of old backups and deletion records is active',
   'D9': 'player reports can be read in Production and are reviewed regularly',
   'D10': 'email deletion requests can be completed',
   'D12': 'in-app deletion is available',
@@ -438,11 +437,10 @@ void main() {
             : <String>['٣٦٥ يومًا بعد الحذف أو بعد حسم البلاغ', '١٨٠ يومًا بعد الحذف', '٣٦٥ يومًا بعد الحذف', '٣٥ يومًا بعد الحذف', 'حتى ١٤ يومًا']) {
           expect(text, contains(n));
         }
-        // A backup period may only lose its marker once it is really applied.
+        // No automatic removal of old backups is active, so none may be promised.
         final RegExp backupRow = RegExp(r'<tr><td>(Server backups|النسخ الاحتياطية للخادم)[^\n]*</tr>');
         final String row = backupRow.firstMatch(html)!.group(0)!;
-        expect(row, contains(html == deleteEn ? 'About 35 days' : 'نحو ٣٥ يومًا'));
-        expect(row.contains('data-decision="D7"') || !_isPreview(html), isTrue);
+        expect(row, contains(html == deleteEn ? 'No automatic deletion date at present' : 'لا يوجد حاليًا موعد حذف تلقائي'));
       }
     });
 
