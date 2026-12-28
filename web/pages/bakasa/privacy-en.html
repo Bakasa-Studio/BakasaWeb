@@ -194,6 +194,7 @@
 <ul>
   <li><strong>What other players see.</strong> In a 1v1 game, your opponent sees your in-game name, your score, the chat messages you send and the reactions you throw. Do not put personal information in your name or in chat.</li>
   <li><strong>Random matchmaking.</strong> When you look for a random opponent, our backend places you in a queue for the category you chose and pairs you with another player.</li>
+  <li><strong>Blocking.</strong> You can block a player during a 1v1 game. The list of players you blocked (their identifiers, not their names) is kept on your phone. When you look for a random opponent, the app sends the list to our backend so that it does not pair you. Our backend holds it in memory for a short time and does not store it. We do not tell a player that you blocked them.</li>
   <li><strong>Chat.</strong> Chat is visible to the players in that match. Our backend stores it while the game room exists and keeps a copy for 7 days after the room closes so that it can be reported.</li>
   <li><strong>Reports.</strong> In random 1v1 games you can report another player for abusive language, harassment, inappropriate chat, spam, cheating or another reason. A report includes who reported, who was reported, the game room and session, the reason, any details you write and up to 20 of the reported player’s messages that you select, which our backend copies from its own records. Players cannot see reports. Only people we authorise to moderate can access them. <span class="pending" data-decision="D9">The Bakasa Studio team reviews new reports at least once a week.</span> If reports against a player are upheld, that player may be blocked from random matchmaking for a period. We do not tell the reporter the outcome.</li>
   <li><strong>After a match.</strong> Your in-game name, identifier and the times you joined and left a game session are kept for 30 days, so that players can report problems after the game ends.</li>
@@ -235,7 +236,7 @@
     <tr><td>Push-notification token and device key</td><td><span class="pending" data-decision="D14">No fixed period. It is not linked to your Bakasa account</span></td></tr>
     <tr><td>Server logs</td><td>Up to 14 days</td></tr>
     <tr><td>Server backups</td><td><span class="pending" data-decision="D7">About 35 days after each backup is stored. Our storage provider usually removes it within a day after that, but does not guarantee a maximum delay</span></td></tr>
-    <tr><td>Information kept on your phone (coins, streak, settings, offline games, custom categories)</td><td>Until you clear the app’s data or uninstall the app. Coins and streak are also reset when an account deletion is confirmed (<a href="#coins-streaks">section 4</a>)</td></tr>
+    <tr><td>Information kept on your phone (coins, streak, settings, offline games, custom categories, blocked players)</td><td>Until you clear the app’s data or uninstall the app. Coins and streak are also reset when an account deletion is confirmed (<a href="#coins-streaks">section 4</a>)</td></tr>
     <tr><td>Analytics, crash and advertising data</td><td>According to each provider’s retention settings</td></tr>
   </tbody>
 </table>

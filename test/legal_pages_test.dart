@@ -371,7 +371,7 @@ void main() {
 
     test('no claim that backups or logs are edited, or that Firebase is erased', () {
       expect(_text(deleteEn), contains('they are not edited when you delete your account'));
-      expect(_text(deleteEn), contains('notification registration is not linked to your account, so account deletion does not remove it'));
+      expect(_text(deleteEn), contains('it removes the registration and makes a new one that is not connected to the old one'));
       for (final String html in <String>[privacyEn, deleteEn]) {
         expect(_text(html).toLowerCase(), isNot(contains('backups are deleted immediately')));
       }
