@@ -15,6 +15,8 @@ import 'package:flutter_test/flutter_test.dart';
 const Map<String, (String, String)> kPages = <String, (String, String)>{
   '/bakasa/privacy': ('web/pages/bakasa/privacy.html', 'ar'),
   '/bakasa/privacy/en': ('web/pages/bakasa/privacy-en.html', 'en'),
+  '/bakasa/terms': ('web/pages/bakasa/terms.html', 'ar'),
+  '/bakasa/terms/en': ('web/pages/bakasa/terms-en.html', 'en'),
   '/bakasa/delete-account': ('web/pages/bakasa/delete-account.html', 'ar'),
   '/bakasa/delete-account/en': (
     'web/pages/bakasa/delete-account-en.html',
@@ -25,6 +27,7 @@ const Map<String, (String, String)> kPages = <String, (String, String)>{
 /// Arabic route (the reference language) → its English counterpart.
 const Map<String, String> kTranslations = <String, String>{
   '/bakasa/privacy': '/bakasa/privacy/en',
+  '/bakasa/terms': '/bakasa/terms/en',
   '/bakasa/delete-account': '/bakasa/delete-account/en',
 };
 
@@ -32,6 +35,11 @@ const List<String> kPrivacySections = <String>[
   'who-we-are', 'summary', 'accounts', 'coins-streaks', 'collect', 'services',
   'use', 'online', 'permissions', 'sharing-retention', 'deletion', 'rights',
   'children', 'changes', 'contact',
+];
+
+const List<String> kTermsSections = <String>[
+  'acceptance', 'eligibility', 'license', 'rules', 'content', 'safety',
+  'coins-ads', 'service', 'deletion', 'liability', 'changes', 'contact',
 ];
 
 const List<String> kDeletionSections = <String>[
@@ -52,9 +60,10 @@ const String kContactEmail = 'bakasagame@gmail.com';
 
 /// What must be true before each marker (`data-decision`) may be removed.
 const Map<String, String> kOpenItems = <String, String>{
+  'D1': 'the publisher’s full legal name is confirmed',
   'D4': 'effective date: the day the pages are published',
   'D7': 'automatic removal of old backups and deletion records is active',
-  'D9': 'who reviews player reports, and how often, is confirmed',
+  'D9': 'player reports can be read in Production and are reviewed regularly',
   'D10': 'email deletion requests can be completed',
   'D12': 'in-app deletion is available',
   'D13': 'Sign in with Apple revocation is verified with a real account',
@@ -64,7 +73,8 @@ const Map<String, String> kOpenItems = <String, String>{
 /// Paths that must keep reaching the Flutter store (index.html).
 const List<String> kStorePaths = <String>[
   '/', '/index.html', '/bakasa', '/bakasa/', '/bakasa/privacyx',
-  '/bakasa/privacy/en/extra', '/bakasa/delete-account/ar', '/legal',
+  '/bakasa/privacy/en/extra', '/bakasa/delete-account/ar', '/bakasa/termsx',
+  '/bakasa/terms/ar', '/terms', '/legal',
   '/legal/en', '/products', '/card-game', '/order', '/ashok/privacy',
   '/anything/else',
 ];
@@ -147,7 +157,7 @@ void main() {
         'destination': '/index.html',
       });
       expect(rewrites, hasLength(kPages.length + 1),
-          reason: 'only the four legal rewrites are added');
+          reason: 'only the six legal rewrites are added');
     });
 
     for (final String path in kStorePaths) {
@@ -250,8 +260,35 @@ void main() {
           expect(html, contains('rel="canonical" href="$route"'));
         });
 
+        test('the tabs and the footer lead to all three policies', () {
+          final Iterable<String> policies = kPages.entries
+              .where((MapEntry<String, (String, String)> e) => e.value.$2 == lang)
+              .map((MapEntry<String, (String, String)> e) => e.key);
+          expect(policies, hasLength(3));
+          for (final String area in <String>['<nav class="doc-tabs"', '<footer']) {
+            final String nav = html.substring(html.indexOf(area)).split('</nav>').first;
+            expect(_hrefs(nav), containsAll(policies), reason: area);
+          }
+          expect(html, contains('<a href="$route" aria-current="page">'));
+          expect('aria-current="page"'.allMatches(html), hasLength(1));
+        });
+
+        test('every link into a page section reaches it', () {
+          for (final String href in _hrefs(html).where((String h) => h.contains('#'))) {
+            final List<String> parts = href.split('#');
+            final String target = parts.first.isEmpty ? html : _read(kPages[parts.first]!.$1);
+            expect(target, contains('id="${parts.last}"'), reason: href);
+          }
+        });
+
         test('has the required sections', () {
-          expect(_h2Ids(html), isPrivacy ? kPrivacySections : kDeletionSections);
+          expect(
+              _h2Ids(html),
+              isPrivacy
+                  ? kPrivacySections
+                  : route.contains('terms')
+                      ? kTermsSections
+                      : kDeletionSections);
         });
 
         test('names the publisher, Egypt and the contact email; no address',
@@ -259,8 +296,8 @@ void main() {
           final String text = _text(html);
           expect(text, contains(kContactEmail));
           expect(_hrefs(html).where((String h) => h.startsWith('mailto:')), isNotEmpty);
-          if (isPrivacy) {
-            expect(text, contains('Bakasa Studio'));
+          expect(text, contains('Bakasa Studio'));
+          if (!route.contains('delete-account')) {
             expect(text, contains(lang == 'ar' ? 'مصر' : 'Egypt'));
           }
         });
@@ -280,6 +317,12 @@ void main() {
             () {
           expect(_isPreview(html), isFalse,
               reason: 'open decisions: ${_decisionIds(html).toSet()}');
+          for (final String placeholder in <String>[
+            'full legal name', 'الاسم القانوني الكامل',
+            '<dd>effective date', '<dd>تاريخ السريان',
+          ]) {
+            expect(html, isNot(contains(placeholder)), reason: 'not filled in');
+          }
         }, skip: releaseGate ? false : 'LEGAL_RELEASE=1 runs the release gate');
       });
     }
@@ -304,6 +347,58 @@ void main() {
     final String privacyEn = _read('web/pages/bakasa/privacy-en.html');
     final String deleteAr = _read('web/pages/bakasa/delete-account.html');
     final String deleteEn = _read('web/pages/bakasa/delete-account-en.html');
+
+    final String termsAr = _read('web/pages/bakasa/terms.html');
+    final String termsEn = _read('web/pages/bakasa/terms-en.html');
+
+    test('iOS: the pages say that the app can ask for tracking permission', () {
+      expect(_text(privacyEn), contains('iOS asks whether you allow Bakasa to track your activity'));
+      expect(_text(privacyEn), contains('If you refuse, the app cannot read that identifier and the game works as usual'));
+      expect(_text(privacyEn), isNot(contains('does not ask for permission to track you')));
+      expect(_text(privacyAr), contains('يسألك نظام iOS إن كنت تسمح لبكاسة بتتبّع نشاطك'));
+      expect(_text(privacyAr), isNot(contains('لا تطلب بكاسة إذنًا بتتبّعك')));
+    });
+
+    test('no unproven claims about registration or transfer safeguards', () {
+      for (final String html in <String>[privacyEn, termsEn]) {
+        expect(_text(html), isNot(contains('registered in Egypt')));
+        expect(_text(html), isNot(contains('appropriate safeguards')));
+      }
+      for (final String html in <String>[privacyAr, termsAr]) {
+        expect(_text(html), isNot(contains('شركة مسجّلة')));
+        expect(_text(html), isNot(contains('ضمانات مناسبة')));
+      }
+    });
+
+    test('the terms: age, banned content, reports, blocking, no purchases', () {
+      for (final String phrase in <String>[
+        'aged 16 or over', 'We do not tolerate objectionable content',
+        'harassment', 'hate speech', 'sexual or violent content',
+        'exploitation of children', 'you can block your opponent',
+        'you can report your opponent in the app in random matches',
+        'no in-app purchases', 'the app shows the rules for play and chat and asks you to agree',
+        'the Arabic version prevails',
+      ]) {
+        expect(_text(termsEn), contains(phrase));
+      }
+      for (final String phrase in <String>[
+        '١٦ عامًا أو أكثر', 'لا نتسامح مع المحتوى المسيء', 'التحرش',
+        'خطاب الكراهية', 'المحتوى الجنسي أو العنيف', 'استغلال للأطفال',
+        'يمكنك حظر منافسك', 'يمكنك الإبلاغ عن منافسك من داخل التطبيق في المباريات العشوائية',
+        'لا يحتوي هذا الإصدار على مشتريات', 'ويطلب موافقتك عليها', 'تُعتمد النسخة العربية',
+      ]) {
+        expect(_text(termsAr), contains(phrase));
+      }
+    });
+
+    test('no internal notes or unfilled placeholders on the public pages', () {
+      for (final (String file, String _) in kPages.values) {
+        final String html = _read(file);
+        for (final String bad in <String>['ملاحظات داخلية', 'مسودة إصدار', 'PR 10', 'PR 1', '[']) {
+          expect(_text(html), isNot(contains(bad)), reason: '$file: $bad');
+        }
+      }
+    });
 
     test('Arabic is the reference version', () {
       expect(_text(privacyEn), contains('the Arabic version prevails'));
@@ -394,7 +489,7 @@ void main() {
 
     test('unverified claims stay marked until resolved', () {
       expect(deleteEn, contains('data-decision="D13"'));
-      for (final String html in <String>[privacyEn, deleteEn]) {
+      for (final String html in <String>[privacyEn, termsEn, deleteEn]) {
         expect(html, contains('data-decision="D12"'));
       }
       expect(deleteEn, contains('data-decision="D10"'));

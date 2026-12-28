@@ -62,7 +62,7 @@ void main() {
       final List<dynamic> liveHeaders = live['headers'] as List<dynamic>;
       expect(headers.sublist(0, liveHeaders.length), liveHeaders);
       for (final dynamic extra in headers.sublist(liveHeaders.length)) {
-        expect((extra as Map<String, dynamic>)['regex'] as String, contains('bakasa/(privacy|delete-account)'),
+        expect((extra as Map<String, dynamic>)['regex'] as String, contains('bakasa/(privacy|terms|delete-account)'),
             reason: 'only legal header rules are added');
       }
       expect(hosting.containsKey('redirects'), isFalse);
