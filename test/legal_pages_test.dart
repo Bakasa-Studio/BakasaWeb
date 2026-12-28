@@ -54,7 +54,6 @@ const String kContactEmail = 'bakasagame@gmail.com';
 const Map<String, String> kOpenItems = <String, String>{
   'D4': 'effective date: the day the pages are published',
   'D7': 'automatic removal of old backups and deletion records is active',
-  'D8': 'country of the server is confirmed',
   'D9': 'who reviews player reports, and how often, is confirmed',
   'D10': 'email deletion requests can be completed',
   'D12': 'in-app deletion is available',
@@ -389,6 +388,8 @@ void main() {
           expect(_text(html), contains(name));
         }
       }
+      expect(_text(privacyEn), contains('Hostinger (servers in Germany)'));
+      expect(_text(privacyAr), contains('Hostinger (خوادم في ألمانيا)'));
     });
 
     test('unverified claims stay marked until resolved', () {
@@ -397,7 +398,6 @@ void main() {
         expect(html, contains('data-decision="D12"'));
       }
       expect(deleteEn, contains('data-decision="D10"'));
-      expect(privacyEn, contains('data-decision="D8"'));
     }, skip: releaseGate ? 'superseded by the release gate' : false);
 
     test('the deletion pages quote the app’s real button labels', () {
