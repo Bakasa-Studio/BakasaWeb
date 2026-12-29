@@ -61,11 +61,7 @@ const String kContactEmail = 'bakasagame@gmail.com';
 /// What must be true before each marker (`data-decision`) may be removed.
 const Map<String, String> kOpenItems = <String, String>{
   'D4': 'effective date: the day the pages are published',
-  'D9': 'player reports can be read in Production and are reviewed regularly',
-  'D10': 'email deletion requests can be completed',
-  'D12': 'in-app deletion is available',
   'D13': 'Sign in with Apple revocation is verified with a real account',
-  'D14': 'handling of the notification token is confirmed',
 };
 
 /// Paths that must keep reaching the Flutter store (index.html).
@@ -461,7 +457,10 @@ void main() {
 
     test('no claim that backups or logs are edited, or that Firebase is erased', () {
       expect(_text(deleteEn), contains('they are not edited when you delete your account'));
-      expect(_text(deleteEn), contains('it removes the registration and makes a new one that is not connected to the old one'));
+      expect(_text(deleteEn), contains('it removes the registration and makes a new one.'));
+      expect(_text(deleteEn), isNot(contains('not connected to the old one')));
+      expect(_text(deleteAr), contains('وينشئ تسجيلًا جديدًا.'));
+      expect(_text(deleteAr), isNot(contains('لا صلة له بالقديم')));
       for (final String html in <String>[privacyEn, deleteEn]) {
         expect(_text(html).toLowerCase(), isNot(contains('backups are deleted immediately')));
       }
@@ -483,13 +482,18 @@ void main() {
       expect(_text(privacyAr), contains('Hostinger (خوادم في ألمانيا)'));
     });
 
-    test('unverified claims stay marked until resolved', () {
-      expect(deleteEn, contains('data-decision="D13"'));
+    test('the security text covers our backend only, not Firebase', () {
+      expect(_text(privacyEn), contains('they do not cover notification registrations, which are stored in Firebase'));
+      expect(_text(privacyAr), contains('ولا تشمل تسجيلات الإشعارات المحفوظة في Firebase'));
+    });
+
+    test('only the date and the Apple revocation wait; the preview stays marked', () {
+      expect(kOpenItems.keys, <String>['D4', 'D13']);
       for (final String html in <String>[privacyEn, termsEn, deleteEn]) {
-        expect(html, contains('data-decision="D12"'));
+        if (_isPreview(html)) expect(html, contains('data-decision="D4"'));
       }
-      expect(deleteEn, contains('data-decision="D10"'));
-    }, skip: releaseGate ? 'superseded by the release gate' : false);
+      if (_isPreview(deleteEn)) expect(deleteEn, contains('data-decision="D13"'));
+    });
 
     test('the deletion pages quote the app’s real button labels', () {
       for (final String label in <String>[

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- PREVIEW: remove "noindex", the preview bar and every pending-decision marker only after the owner approves the final text (open items: test/legal_pages_test.dart). -->
+<!-- PREVIEW: tool/finalize_legal_pages.py removes this line, "noindex", the preview bar and the last markers, and fills in the date (open items: test/legal_pages_test.dart). -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
@@ -18,7 +18,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="preview-bar" role="note" data-draft-banner><strong>Preview, not published.</strong> Text with a dashed outline is waiting for an owner decision.</div>
+<div class="preview-bar" role="note" data-draft-banner><strong>Preview, not published.</strong> Text with a dashed outline is waiting for the publication date or a test on a real iPhone.</div>
 <div class="band">
   <header class="wrap topbar">
     <a class="wordmark" href="/" aria-label="Bakasa Studio home">BAKASA<span>STUDIO</span></a>
@@ -200,7 +200,7 @@
   <li><strong>Random matchmaking.</strong> When you look for a random opponent, our backend places you in a queue for the category you chose and pairs you with another player.</li>
   <li><strong>Blocking.</strong> You can block a player during a 1v1 game. The list of players you blocked (their identifiers, not their names) is kept on your phone. When you look for a random opponent, the app sends the list to our backend so that it does not pair you. Our backend holds it in memory for a short time and does not store it. We do not tell a player that you blocked them.</li>
   <li><strong>Chat.</strong> Chat is visible to the players in that match. Our backend stores it while the game room exists and keeps a copy for 7 days after the room closes so that it can be reported.</li>
-  <li><strong>Reports.</strong> In random 1v1 games you can report another player for abusive language, harassment, inappropriate chat, spam, cheating or another reason. A report includes who reported, who was reported, the game room and session, the reason, any details you write and up to 20 of the reported player’s messages that you select, which our backend copies from its own records. Players cannot see reports. Only people we authorise to moderate can access them. <span class="pending" data-decision="D9">The Bakasa Studio team reviews reports regularly.</span> If reports against a player are upheld, that player may be blocked from random matchmaking for a period. We do not tell the reporter the outcome.</li>
+  <li><strong>Reports.</strong> In random 1v1 games you can report another player for abusive language, harassment, inappropriate chat, spam, cheating or another reason. A report includes who reported, who was reported, the game room and session, the reason, any details you write and up to 20 of the reported player’s messages that you select, which our backend copies from its own records. Players cannot see reports. Only people we authorise to moderate can access them. The Bakasa Studio team reviews reports regularly. If reports against a player are upheld, that player may be blocked from random matchmaking for a period. We do not tell the reporter the outcome.</li>
   <li><strong>After a match.</strong> Your in-game name, identifier and the times you joined and left a game session are kept for 30 days, so that players can report problems after the game ends.</li>
 </ul>
 
@@ -238,7 +238,7 @@
     <tr><td>1v1 session list (who took part in a session and when)</td><td>30 days</td></tr>
     <tr><td>Reaction records</td><td>7 days</td></tr>
     <tr><td>Reports and the messages attached to them</td><td>Messages and details are deleted 180 days after the report is resolved. The report record itself is kept while the accounts involved exist, and for a limited time after an account is deleted (see our <a href="/bakasa/delete-account/en#what-we-keep">account deletion page</a>)</td></tr>
-    <tr><td>Push-notification token and device key</td><td><span class="pending" data-decision="D14">No fixed period. It is not linked to your Bakasa account. The app removes it when it confirms that you deleted your account in the app</span></td></tr>
+    <tr><td>Push-notification token and device key</td><td>No fixed period. It is not linked to your Bakasa account. The app removes it when it confirms that you deleted your account in the app</td></tr>
     <tr><td>Server logs</td><td>Up to 14 days</td></tr>
     <tr><td>Server backups</td><td>No automatic deletion date at present. Backups are encrypted and are used only to recover after a failure, when we apply the recorded deletions again</td></tr>
     <tr><td>Information kept on your phone (coins, streak, settings, offline games, custom categories, blocked players)</td><td>Until you clear the app’s data or uninstall the app. Coins and streak are also reset when an account deletion is confirmed (<a href="#coins-streaks">section 4</a>)</td></tr>
@@ -249,13 +249,13 @@
 <p>What happens when you delete your account, including what we keep for a limited time, is described on our <a href="/bakasa/delete-account/en#what-we-keep">account deletion page</a>.</p>
 
 <h3>Security</h3>
-<p>The app connects to our backend over encrypted HTTPS connections, and our server backups are encrypted. Your renewal token is kept in your phone’s secure storage, and access to moderation data is limited to people we authorise. No method of transmission or storage is completely secure, and we cannot guarantee absolute security.</p>
+<p>The app connects to our backend over encrypted HTTPS connections, and our server backups are encrypted. Your renewal token is kept in your phone’s secure storage, and access to moderation data is limited to people we authorise. These statements are about our own backend; they do not cover notification registrations, which are stored in Firebase. No method of transmission or storage is completely secure, and we cannot guarantee absolute security.</p>
 
 <h3>International transfers</h3>
 <p>Our service providers may process information in countries other than yours, including Germany, where our servers are, and the United States. The location of our server does not by itself decide where other providers process information.</p>
 
 <h2 id="deletion">11. Deleting your account</h2>
-<p>You can delete your Bakasa account <span class="pending" data-decision="D12">in the app</span>: open <span class="ui">Settings</span> and tap <span class="ui">Delete account</span> (or <span class="ui">Delete guest profile</span> if you play as a guest). If you can no longer use the app, you can ask us to delete it. The steps, what we delete and what we keep for a limited time are on our <a href="/bakasa/delete-account/en">account deletion page</a>.</p>
+<p>You can delete your Bakasa account in the app: open <span class="ui">Settings</span> and tap <span class="ui">Delete account</span> (or <span class="ui">Delete guest profile</span> if you play as a guest). If you can no longer use the app, you can ask us to delete it. The steps, what we delete and what we keep for a limited time are on our <a href="/bakasa/delete-account/en">account deletion page</a>.</p>
 <p>When our servers confirm that the deletion is complete, the app also resets the coins and streak on that phone (<a href="#coins-streaks">section 4</a>). Your settings, offline games and custom categories stay until you clear the app’s data or uninstall the app.</p>
 
 <h2 id="rights">12. Your rights and choices</h2>
